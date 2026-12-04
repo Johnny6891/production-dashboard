@@ -3,6 +3,26 @@ name: Build and Push Docker Image
 on:
   push:
     branches: [master]
+    # Keep this list aligned with Dockerfile and application build inputs.
+    # Documentation and workflow-only changes do not publish an image.
+    paths:
+      - '*.js'
+      - '*.cjs'
+      - '*.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'npm-shrinkwrap.json'
+      - '.npmrc'
+      - 'Dockerfile'
+      - 'Dockerfile.dockerignore'
+      - '.dockerignore'
+      - 'client/**'
+      - 'routes/**'
+      - 'services/**'
+      - '!**/*.md'
+      - '!**/*.mdx'
+      - '!**/*.rst'
+      - '!**/docs/**'
 
 jobs:
   build:
